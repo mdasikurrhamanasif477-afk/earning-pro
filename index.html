@@ -1,379 +1,766 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	
-    <script async src="https://js.wpadmngr.com/static/adManager.js" data-admpid="131151"></script>
-	<script src="https://quge5.com/88/tag.min.js" data-zone="190124" async data-cfasync="false"></script>
-	
-    <!-- SEO Meta Tags -->
-    <title>ঘরে বসে টাকা আয় করার সহজ উপায় ২০২৪ - সম্পূর্ণ গাইড</title>
-    <meta name="description" content="ঘরে বসে টাকা আয় করার সহজ উপায় জানতে চান? ফ্রিল্যান্সিং, ইউটিউব ও অ্যাফিলিয়েট মার্কেটিং শিখে আজই আয় শুরু করুন। বিস্তারিত গাইড পড়ুন!">
-    <meta name="keywords" content="ঘরে বসে টাকা আয় করার উপায়, অনলাইনে আয়, ফ্রিল্যান্সিং, ব্লগিং, ডিজিটাল মার্কেটিং, অ্যাফিলিয়েট মার্কেটিং">
-    <meta name="author" content="Your Brand Name">
-    <meta name="robots" content="index, follow">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tushar Tech Zone</title>
 
-    <!-- Google Font for Bengali -->
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-	
+<script src='//libtl.com/sdk.js' data-zone='10767482' data-sdk='show_10767482'></script>
 
-    <style>
-        /* Basic Reset */
-        body {
-            font-family: 'Hind Siliguri', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 20px;
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #121212; color: #ffffff; }
+    .dark-bg { background-color: #121212; }
+    .card-bg { background-color: #1e1e1e; }
+    .border-accent { border-color: #ff8c00; }
+    .text-accent { color: #ff8c00; }
+    .btn, .btn-accent, .btn-outline-accent { transition: all 0.2s ease-in-out; transform: scale(1); }
+    .btn:active, .btn-accent:active, .btn-outline-accent:active { transform: scale(0.95); }
+    .btn-accent { background-color: #ff8c00; color: #121212; font-weight: bold; }
+    .btn-accent:hover { background-color: #e67e00; }
+    .btn-outline-accent { border: 1px solid #ff8c00; color: #ff8c00; }
+    .btn-outline-accent:hover { background-color: #ff8c00; color: #121212; }
+    .input-field { background-color: #2c2c2c; border: 1px solid #444; color: white; }
+    .main-page { display: none; }
+    .main-page.active { display: flex; animation: fadeIn 0.5s ease-in-out; }
+    .sub-page { display: none; }
+    .sub-page.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+    .bottom-nav a.active { color: #ff8c00; }
+    .notification-dot {
+      position: absolute; top: -2px; right: -2px; width: 10px; height: 10px;
+      background-color: #ef4444; border-radius: 50%; border: 2px solid #121212; display: none;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .ip-warning { background-color: #dc2626; color: white; padding: 10px; border-radius: 8px; margin-bottom: 15px; text-align: center; display: none; }
+  </style>
+</head>
+
+<body class="max-w-md mx-auto">
+
+  <div id="loader" class="hidden fixed inset-0 dark-bg bg-opacity-75 flex items-center justify-center z-50">
+    <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-accent"></div>
+  </div>
+
+  <div id="ip-warning" class="ip-warning">
+    ⚠️ Warning: Multiple device detected! You can only use one device per account.
+  </div>
+
+  <div id="timer-modal" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-6">
+    <div class="bg-gray-800 rounded-lg p-8 w-full max-w-sm text-center">
+      <h3 class="text-xl font-bold mb-4 text-accent">Please Wait</h3>
+      <div class="text-4xl font-bold mb-4" id="countdown-display">0</div>
+      <p class="text-gray-400 text-sm">কাজটি সম্পন্ন করতে অপেক্ষা করুন। ব্রাউজার বা অ্যাপ বন্ধ করবেন না।</p>
+    </div>
+  </div>
+
+  <div id="auth-section" class="min-h-screen p-6 flex-col justify-center main-page">
+    <h1 class="text-3xl font-bold text-center mb-2 text-accent">Tushar Tech Zone</h1>
+    <p class="text-center text-gray-400 mb-8">Login or Signup to continue</p>
+
+    <div id="auth-container">
+      <div id="login-view">
+        <input id="login-email" type="email" placeholder="Email" class="w-full p-3 rounded-lg input-field mb-4">
+        <input id="login-password" type="password" placeholder="Password" class="w-full p-3 rounded-lg input-field mb-4">
+        <button id="login-btn" class="w-full p-3 rounded-lg btn-accent mb-4">Login</button>
+        <p class="text-center text-gray-400">Don't have an account?
+          <a href="#" id="show-signup" class="font-semibold text-accent">Sign Up</a>
+        </p>
+      </div>
+
+      <div id="signup-view" class="hidden">
+        <input id="signup-name" type="text" placeholder="Full Name" class="w-full p-3 rounded-lg input-field mb-4">
+        <input id="signup-email" type="email" placeholder="Email" class="w-full p-3 rounded-lg input-field mb-4">
+        <input id="signup-password" type="password" placeholder="Password" class="w-full p-3 rounded-lg input-field mb-4">
+        <button id="signup-btn" class="w-full p-3 rounded-lg btn-accent mb-4">Sign Up</button>
+        <p class="text-center text-gray-400">Already have an account?
+          <a href="#" id="show-login" class="font-semibold text-accent">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-container" class="min-h-screen flex-col main-page">
+    <header class="flex items-center justify-between p-4 sticky top-0 bg-opacity-80 backdrop-blur-md z-10 dark-bg">
+      <h1 class="text-xl font-bold">Tushar Tech Zone</h1>
+      <div class="flex items-center space-x-4">
+        <div id="notification-bell" class="relative cursor-pointer">
+          <i data-lucide="bell" class="w-6 h-6"></i>
+          <div id="notification-dot" class="notification-dot"></div>
+        </div>
+        <i data-lucide="user" class="w-6 h-6 cursor-pointer" onclick="navigateTo('profile-page')"></i>
+      </div>
+    </header>
+
+    <main class="flex-grow">
+      <div id="home-page" class="p-4 space-y-6 sub-page">
+        <div class="card-bg p-4 rounded-lg flex items-center justify-between border-l-4 border-accent">
+          <div>
+            <p class="text-gray-400 text-sm">Your Balance</p>
+            <p class="text-3xl font-bold text-white"><span id="coin-balance">0</span> Coins</p>
+          </div>
+          <button onclick="navigateTo('wallet-page')" class="bg-white text-black font-semibold px-6 py-2 rounded-lg">Withdraw</button>
+        </div>
+
+        <section>
+          <div class="flex justify-between items-center">
+            <div>
+              <h2 class="text-lg font-semibold">Daily Tasks</h2>
+              <p class="text-sm text-gray-400 mb-4">কয়েন আয় করতে নিচের টাস্কগুলো সম্পন্ন করুন।</p>
+            </div>
+            <p class="text-sm text-gray-400">Tasks Left: <span id="ads-left-count">...</span></p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="bg-orange-500 p-3 rounded-lg flex items-center justify-between text-black">
+              <div class="flex items-center space-x-3">
+                <span class="text-3xl">🤩</span>
+                <div>
+                  <h3 class="font-bold">Watch Video Ad</h3>
+                  <p class="text-xs font-medium">Instant Reward</p>
+                </div>
+              </div>
+              <button class="bg-white text-orange-500 font-bold px-6 py-2 rounded-lg text-sm btn" onclick="claimReward('interstitial')">Claim</button>
+            </div>
+
+            <!-- Website Visit 1 -->
+            <div class="card-bg p-3 rounded-lg flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <span class="text-3xl">🌐</span>
+                <div>
+                  <h3 class="font-semibold">Website Visit 1</h3>
+                  <p class="text-xs text-gray-400">Wait 20 Seconds</p>
+                </div>
+              </div>
+              <button class="bg-blue-600 text-white font-bold px-6 py-2 rounded-lg text-sm btn" onclick="visitWebsite('https://omg10.com/4/9483568', 20)">Visit</button>
+            </div>
+
+            <!-- Website Visit 2 -->
+            <div class="card-bg p-3 rounded-lg flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <span class="text-3xl">🌐</span>
+                <div>
+                  <h3 class="font-semibold">Website Visit 2</h3>
+                  <p class="text-xs text-gray-400">Wait 20 Seconds</p>
+                </div>
+              </div>
+              <button class="bg-blue-600 text-white font-bold px-6 py-2 rounded-lg text-sm btn" onclick="visitWebsite('https://beastlyfluke.com/vfcsh4wxq?key=8eb65bc7000855b083e1ef85d29cdd26', 20)">Visit</button>
+            </div>
+			
+			<!-- Website Visit 3 -->
+            <div class="card-bg p-3 rounded-lg flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <span class="text-3xl">🌐</span>
+                <div>
+                  <h3 class="font-semibold">Website Visit 3</h3>
+                  <p class="text-xs text-gray-400">Wait 20 Seconds</p>
+                </div>
+              </div>
+              <button class="bg-blue-600 text-white font-bold px-6 py-2 rounded-lg text-sm btn" onclick="visitWebsite('https://omg10.com/4/9313142', 20)">Visit</button>
+            </div>
+
+            <!-- Website Visit 4 -->
+            <div class="card-bg p-3 rounded-lg flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <span class="text-3xl">🌐</span>
+                <div>
+                  <h3 class="font-semibold">Website Visit 4</h3>
+                  <p class="text-xs text-gray-400">Wait 20 Seconds</p>
+                </div>
+              </div>
+              <button class="bg-blue-600 text-white font-bold px-6 py-2 rounded-lg text-sm btn" onclick="visitWebsite('https://beastlyfluke.com/ddms9ahej?key=4ffdcd734180fd058665b27fc8c764ad', 20)">Visit</button>
+            </div>
+
+            <div class="card-bg p-3 rounded-lg flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <span class="text-3xl">⌛</span>
+                <div>
+                  <h3 class="font-semibold">Special Task Click</h3>
+                  <p class="text-xs text-gray-400">Wait 30 Seconds</p>
+                </div>
+              </div>
+              <button class="bg-white text-black font-bold px-6 py-2 rounded-lg text-sm btn" onclick="claimReward('dailyClick')">Start</button>
+            </div>
+
+            <div class="card-bg p-3 rounded-lg flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <span class="text-3xl">🎮</span>
+                <div>
+                  <h3 class="font-semibold">Play Mini Game</h3>
+                  <p class="text-xs text-gray-400">Big Reward!</p>
+                </div>
+              </div>
+              <button class="bg-green-600 text-white font-bold px-6 py-2 rounded-lg text-sm btn" onclick="claimReward('miniApp')">Play</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="wallet-page" class="p-4 space-y-6 sub-page">
+        <h2 class="text-xl font-bold text-center">My Wallet</h2>
+        <div class="card-bg p-4 rounded-lg">
+          <p class="text-sm text-gray-400 mb-1">Available Balance:</p>
+          <p class="text-3xl font-bold text-accent mb-4"><span id="wallet-coin-balance">0</span> Coins</p>
+          
+          <input id="withdraw-amount" type="number" placeholder="Enter amount" class="w-full p-3 rounded-lg input-field mb-3">
+          <select id="withdraw-method" class="w-full p-3 rounded-lg input-field mb-3">
+            <option value="Bkash">Bkash</option>
+            <option value="Nagad">Nagad</option>
+            <option value="Rocket">Rocket</option>
+          </select>
+          <input id="payment-number" type="number" placeholder="Account Number" class="w-full p-3 rounded-lg input-field mb-3">
+          <button id="withdraw-btn" class="w-full p-3 rounded-lg btn-accent">Request Withdrawal</button>
+          
+          <p class="text-xs text-gray-400 mt-4 text-center" id="min-withdrawal-info">Minimum: 5000 Coins</p>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-3">History</h3>
+          <div id="withdrawal-history-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div id="refer-page" class="p-4 space-y-6 sub-page">
+        <h2 class="text-xl font-bold text-center">Refer & Earn</h2>
+        <div class="card-bg p-6 rounded-lg text-center">
+          <p class="text-gray-400 mb-2">Your Code</p>
+          <div class="bg-gray-800 p-3 rounded-lg flex items-center justify-center mb-4 border border-accent border-dashed">
+            <span id="referral-code" class="text-2xl font-bold tracking-widest text-accent">LOADING...</span>
+            <button id="copy-code-btn" class="ml-4"><i data-lucide="copy" class="w-5 h-5 text-gray-400"></i></button>
+          </div>
+          <button id="share-btn" class="w-full p-3 rounded-lg btn-accent">Share With Friends</button>
+        </div>
+      </div>
+
+      <div id="profile-page" class="p-4 space-y-6 sub-page text-center">
+        <div class="flex flex-col items-center">
+          <div class="w-20 h-20 bg-accent rounded-full flex items-center justify-center mb-4">
+             <i data-lucide="user" class="w-10 h-10 text-black"></i>
+          </div>
+          <h2 id="profile-name" class="text-xl font-bold">Loading...</h2>
+          <p id="profile-email" class="text-gray-400">...</p>
+        </div>
+        
+        <div class="card-bg p-4 rounded-lg">
+          <h3 class="font-semibold mb-3">Device Security</h3>
+          <p class="text-sm text-gray-400 mb-2">Current Device/IP:</p>
+          <p id="current-device-info" class="text-xs font-mono p-2 bg-gray-800 rounded"></p>
+          <p class="text-xs text-gray-400 mt-2">Only one device per account is allowed</p>
+        </div>
+        
+        <button id="logout-btn" class="w-full mt-4 p-3 rounded-lg bg-red-600 text-white font-bold">Logout</button>
+      </div>
+    </main>
+
+    <nav class="bottom-nav sticky bottom-0 grid grid-cols-4 items-center text-center py-2 card-bg border-t border-gray-800">
+      <a href="#" class="nav-link active" data-page="home-page"><i data-lucide="home" class="mx-auto w-5 h-5"></i><span class="text-[10px]">Home</span></a>
+      <a href="#" class="nav-link" data-page="wallet-page"><i data-lucide="wallet" class="mx-auto w-5 h-5"></i><span class="text-[10px]">Wallet</span></a>
+      <a href="#" class="nav-link" data-page="refer-page"><i data-lucide="users" class="mx-auto w-5 h-5"></i><span class="text-[10px]">Refer</span></a>
+      <a href="#" class="nav-link" data-page="profile-page"><i data-lucide="user" class="mx-auto w-5 h-5"></i><span class="text-[10px]">Profile</span></a>
+    </nav>
+  </div>
+
+  <div id="custom-alert" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[100] p-4">
+    <div class="bg-gray-800 rounded-lg p-6 w-full max-w-xs text-center border border-accent">
+      <p id="alert-message" class="mb-4 font-medium text-sm"></p>
+      <button id="alert-ok-btn" class="btn-accent px-8 py-2 rounded-lg text-sm">OK</button>
+    </div>
+  </div>
+
+  <script type="module">
+    const firebaseConfig = {
+	  apiKey: "AIzaSyCnt7xtAuuOaRzLwUsAc4ukeJS56u28pXM",
+	  authDomain: "free-earning-fc528.firebaseapp.com",
+	  databaseURL: "https://free-earning-fc528-default-rtdb.firebaseio.com",
+	  projectId: "free-earning-fc528",
+	  storageBucket: "free-earning-fc528.firebasestorage.app",
+	  messagingSenderId: "118744148405",
+	  appId: "1:118744148405:web:2dec34065e727a979e11fc",
+	  measurementId: "G-1FCNVF94RH"
+	};
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, serverTimestamp, query, where, getDocs, orderBy, limit, deleteDoc } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let userData = null;
+    let appConfig = { minWithdrawal: 5000, dailyAdLimit: 15 };
+    let userIP = null;
+    let deviceId = null;
+
+    const loader = document.getElementById('loader');
+    const timerModal = document.getElementById('timer-modal');
+    const countdownDisplay = document.getElementById('countdown-display');
+    const ipWarning = document.getElementById('ip-warning');
+
+    // Get IP Address
+    async function getIPAddress() {
+      try {
+        const response = await fetch('https://api.ipify.org?format=json');
+        const data = await response.json();
+        return data.ip;
+      } catch (error) {
+        return 'unknown';
+      }
+    }
+
+    // Generate Device ID
+    function generateDeviceId() {
+      let deviceId = localStorage.getItem('device_id');
+      if (!deviceId) {
+        deviceId = 'dev_' + Math.random().toString(36).substring(2, 15) + 
+                   Math.random().toString(36).substring(2, 15);
+        localStorage.setItem('device_id', deviceId);
+      }
+      return deviceId;
+    }
+
+    // Check Device/IP Security
+    async function checkDeviceSecurity() {
+      const userRef = doc(db, "users", currentUser.uid);
+      const userSnap = await getDoc(userRef);
+      
+      if (userSnap.exists()) {
+        const user = userSnap.data();
+        
+        // Check if user has registered device
+        if (user.registeredDevice && user.registeredDevice.deviceId) {
+          // If deviceId doesn't match, show warning
+          if (user.registeredDevice.deviceId !== deviceId) {
+            ipWarning.style.display = 'block';
+            showAlert("⚠️ Multiple device detected! Please use your registered device.");
+            return false;
+          }
+          
+          // If IP has changed significantly (optional check)
+          if (user.registeredDevice.ip && user.registeredDevice.ip !== userIP) {
+            // Log the IP change but don't block
+            await updateDoc(userRef, {
+              'lastIPChange': serverTimestamp()
+            });
+          }
+        } else {
+          // First time login - register device
+          await updateDoc(userRef, {
+            registeredDevice: {
+              deviceId: deviceId,
+              ip: userIP,
+              registeredAt: serverTimestamp()
+            }
+          });
         }
+      }
+      return true;
+    }
 
-        /* Container */
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 40px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            border-radius: 8px;
+    // Block Multiple Logins
+    async function checkActiveSession() {
+      const sessionsRef = collection(db, "active_sessions");
+      const q = query(sessionsRef, where("userId", "==", currentUser.uid));
+      const querySnapshot = await getDocs(q);
+      
+      if (!querySnapshot.empty) {
+        // Check if this is same device
+        const session = querySnapshot.docs[0].data();
+        if (session.deviceId !== deviceId) {
+          // Another device is active
+          ipWarning.style.display = 'block';
+          showAlert("Another device is already logged in with this account.");
+          await signOut(auth);
+          return false;
         }
+      }
+      
+      // Register new session
+      await setDoc(doc(db, "active_sessions", currentUser.uid), {
+        userId: currentUser.uid,
+        deviceId: deviceId,
+        ip: userIP,
+        lastActive: serverTimestamp()
+      });
+      
+      return true;
+    }
 
-        /* Typography */
-        h1, h2, h3 {
-            color: #2c3e50;
-            margin-top: 30px;
+    // Clean up session on logout
+    async function cleanupSession() {
+      if (currentUser) {
+        try {
+          await deleteDoc(doc(db, "active_sessions", currentUser.uid));
+        } catch (e) {
+          console.log("Session cleanup error:", e);
         }
+      }
+    }
 
-        h1 {
-            font-size: 2.2rem;
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-        }
+    window.onload = async () => {
+      lucide.createIcons();
+      setupEventListeners();
+      
+      // Get IP and Device ID
+      userIP = await getIPAddress();
+      deviceId = generateDeviceId();
+      
+      console.log("Device ID:", deviceId);
+      console.log("IP Address:", userIP);
+      
+      onAuthStateChanged(auth, handleAuthStateChange);
+    };
 
-        h2 {
-            font-size: 1.8rem;
-            border-left: 5px solid #3498db;
-            padding-left: 15px;
-            background-color: #f9f9f9;
-            padding-top: 5px;
-            padding-bottom: 5px;
-        }
-
-        h3 {
-            font-size: 1.4rem;
-            color: #555;
-        }
-
-        p {
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-
-        ul, ol {
-            margin-bottom: 20px;
-            padding-left: 25px;
-        }
-
-        li {
-            margin-bottom: 8px;
-        }
-
-        /* Ad Placeholder Styles */
-        .ad-space {
-            background-color: #e8e8e8;
-            border: 2px dashed #bbb;
-            color: #666;
-            text-align: center;
-            padding: 20px;
-            margin: 30px 0;
-            border-radius: 5px;
-            font-weight: bold;
-            font-size: 0.9rem;
-        }
-
-        .ad-space::before {
-            content: "বিজ্ঞাপনের জায়গা (Ad Space)";
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        /* FAQ Section */
-        .faq-section {
-            background-color: #f0f8ff;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 40px;
+    async function handleAuthStateChange(user) {
+      if (user) {
+        currentUser = user;
+        showLoader(true);
+        
+        // Check session security
+        const sessionValid = await checkActiveSession();
+        if (!sessionValid) {
+          showLoader(false);
+          return;
         }
         
-        .faq-question {
-            font-weight: bold;
-            margin-top: 15px;
-            color: #2980b9;
+        await fetchUserData();
+        await fetchAppConfig();
+        
+        // Check device security
+        const deviceValid = await checkDeviceSecurity();
+        if (!deviceValid) {
+          // Warning already shown, continue but with restrictions
         }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px;
-            }
-            h1 { font-size: 1.8rem; }
-            h2 { font-size: 1.5rem; }
-        }
-    </style>
-
-    <!-- FAQ Schema Markup for SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "ঘরে বসে টাকা আয় করার জন্য কোন যোগ্যতা লাগে?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "নির্দিষ্ট কোনো ডিগ্রির প্রয়োজন নেই। তবে আপনি যে কাজটি করতে চান, সেই বিষয়ে দক্ষতা এবং ইন্টারনেট ব্যবহারের জ্ঞান থাকতে হবে।"
-        }
-      }, {
-        "@type": "Question",
-        "name": "ফ্রিল্যান্সিং শিখতে কত টাকা লাগে?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "ইন্টারনেটে ফ্রি অনেক রিসোর্স রয়েছে। তবে দ্রুত শেখার জন্য ভালো কোনো কোর্স করতে পারেন।"
-        }
-      }, {
-        "@type": "Question",
-        "name": "অনলাইনে টাকা আয় করা কি নিরাপদ?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "হ্যাঁ, তবে আপনাকে সচেতন থাকতে হবে। কাজ শুরুর আগে ক্লায়েন্ট বা প্ল্যাটফর্ম সম্পর্কে ভালোভাবে জেনে নিতে হবে।"
-        }
-      }, {
-        "@type": "Question",
-        "name": "দিনে কত ঘণ্টা কাজ করতে হবে?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "এটি সম্পূর্ণ আপনার ওপর নির্ভরশীল। পার্ট-টাইম বা ফুল-টাইম যেভাবে ইচ্ছে কাজ করতে পারেন।"
-        }
-      }, {
-        "@type": "Question",
-        "name": "নতুনরা কি ইউটিউব থেকে টাকা আয় করতে পারবে?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "অবশ্যই! নতুনরা যদি নিয়মিত এবং আকর্ষণীয় ভিডিও তৈরি করে, তবে ইউটিউব থেকে ভালো পরিমাণ আয় করতে পারবে।"
-        }
-      }]
+        
+        updateUI();
+        showMainPage('app-container');
+        navigateTo('home-page');
+        showLoader(false);
+      } else {
+        await cleanupSession();
+        showMainPage('auth-section');
+      }
     }
-    </script>
-</head>
-<body>
 
-    <div class="container">
-        <article>
-            <h1>ঘরে বসে টাকা আয় করার সহজ উপায় ২০২৪: নতুনদের জন্য সম্পূর্ণ গাইড</h1>
-            
-            <p>আপনি কি ইন্টারনেট ব্যবহার করেন? যদি উত্তর হ্যাঁ হয়, তবে আপনার হাতে রয়েছে কোটি টাকার সুযোগ। বর্তমান সময়ে চাকরির বাইরেও <strong>ঘরে বসে টাকা আয়</strong> করা সম্ভব এমনকি অনেক ক্ষেত্রে চাকরির চেয়েও বেশি। প্রযুক্তির এই যুগে দক্ষতা এবং ধৈর্য থাকলে যে কেউ অনলাইন থেকে আয় করতে পারেন।</p>
-            
-            <p>আজকের আর্টিকেলে আমরা আলোচনা করব কিছু জনপ্রিয় এবং <strong>সহজ উপায়ে টাকা আয়</strong> করার টেকনিক নিয়ে, যা আপনি আজ থেকেই শুরু করতে পারেন।</p>
+    async function fetchUserData() {
+      const userRef = doc(db, "users", currentUser.uid);
+      const snap = await getDoc(userRef);
+      if (snap.exists()) {
+        userData = snap.data();
+      } else {
+        const referralCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+        userData = {
+          uid: currentUser.uid,
+          name: currentUser.displayName || "User",
+          email: currentUser.email,
+          balance: 50,
+          referralCode: referralCode,
+          dailyAdCount: 0,
+          lastAdWatchDate: new Date().toISOString().split('T')[0],
+          registeredDevice: {
+            deviceId: deviceId,
+            ip: userIP,
+            registeredAt: serverTimestamp()
+          }
+        };
+        await setDoc(userRef, userData);
+      }
+    }
 
-            <!-- Adsterra/Monetag/ClickAdilla - Responsive Banner Ad Space (Top) -->
-			
-			<ins style="width: 0px;height:0px" data-width="0" data-height="0" class="d6e9e44bbed" data-domain="//data527.click" data-affquery="/c309ce6dcbfd68fdca4a/6e9e44bbed/?placementName=default"><script src="//data527.click/js/responsive.js" async></script></ins>
-			
-            <div class="ad-space">
-                <!-- PASTE YOUR AD CODE HERE (e.g., 728x90 or Responsive Banner) -->
-				
-				<script>
-  atOptions = {
-    'key' : '2be2d10619ffc6c563c3336cde50e020',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-</script>
-<script src="https://beastlyfluke.com/2be2d10619ffc6c563c3336cde50e020/invoke.js"></script>
-				
-            </div>
+    async function fetchAppConfig() {
+      const snap = await getDoc(doc(db, "config", "main"));
+      if (snap.exists()) appConfig = snap.data();
+    }
 
-            <h2>অনলাইনে আয় করার জনপ্রিয় কিছু সেক্টর</h2>
-            <p>অনলাইনে আয়ের পথ অনেক, তবে সঠিক পথ বেছে নেওয়া জরুরি। নিচে কিছু নির্ভরযোগ্য সেক্টরের কথা তুলে ধরা হলো:</p>
-            <ol>
-                <li>ফ্রিল্যান্সিং</li>
-                <li>ইউটিউব চ্যানেল</li>
-                <li>ব্লগিং এবং কন্টেন্ট রাইটিং</li>
-                <li>অ্যাফিলিয়েট মার্কেটিং</li>
-                <li>সোশ্যাল মিডিয়া মার্কেটিং</li>
-            </ol>
-            <p>চলুন, এগুলো সম্পর্কে বিস্তারিত জেনে নেওয়া যাক।</p>
+    function updateUI() {
+      if (!userData) return;
+      document.getElementById('coin-balance').textContent = userData.balance;
+      document.getElementById('wallet-coin-balance').textContent = userData.balance;
+      document.getElementById('profile-name').textContent = userData.name;
+      document.getElementById('profile-email').textContent = userData.email;
+      document.getElementById('referral-code').textContent = userData.referralCode;
+      
+      // Display device info
+      const deviceInfo = document.getElementById('current-device-info');
+      if (deviceInfo) {
+        deviceInfo.textContent = `${deviceId.substring(0, 12)}... | IP: ${userIP}`;
+      }
+      
+      const today = new Date().toISOString().split('T')[0];
+      const count = userData.lastAdWatchDate === today ? userData.dailyAdCount : 0;
+      document.getElementById('ads-left-count').textContent = (appConfig.dailyAdLimit || 15) - count;
+    }
 
-            <h2>১. ফ্রিল্যান্সিং: দক্ষতাকে পুঁজি করে আয়</h2>
-            <p>ফ্রিল্যান্সিং হলো বর্তমান সময়ে ঘরে বসে টাকা আয়ের সবচেয়ে জনপ্রিয় মাধ্যম। এখানে আপনার কোনো নির্দিষ্ট সময়ের বাধ্যবাধকতা নেই, আপনি আপনার সুবিধামতো কাজ করতে পারবেন।</p>
+    function navigateTo(pageId) {
+      document.querySelectorAll(".sub-page").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.remove("active", "text-accent");
+        if (link.dataset.page === pageId) link.classList.add("active", "text-accent");
+      });
+      if(pageId === 'wallet-page') loadWithdrawalHistory();
+    }
 
-            <h3>কোন কোন কাজের চাহিদা বেশি?</h3>
-            <p>ফ্রিল্যান্সিং মার্কেটপ্লেসে (যেমন: Fiverr, Upwork) বর্তমানে নিচের কাজগুলোর প্রচুর চাহিদা রয়েছে:</p>
-            <ul>
-                <li><strong>গ্রাফিক ডিজাইন:</strong> লোগো ডিজাইন, সোশ্যাল মিডিয়া ব্যানার।</li>
-                <li><strong>ওয়েব ডেভেলপমেন্ট:</strong> ওয়েবসাইট তৈরি এবং এপ্লিকেশন তৈরি।</li>
-                <li><strong>ডিজিটাল মার্কেটিং:</strong> SEO, SEM এবং সোশ্যাল মিডিয়া ম্যানেজমেন্ট।</li>
-            </ul>
+    function startTimerTask(seconds, reward) {
+      timerModal.classList.remove('hidden');
+      let timeLeft = seconds;
+      countdownDisplay.textContent = timeLeft;
 
-            <h3>কিভাবে শুরু করবেন?</h3>
-            <ol>
-                <li>আগে নির্দিষ্ট বিষয়ে দক্ষতা অর্জন করুন।</li>
-                <li>কাজের কিছু নমুনা (Portfolio) তৈরি করুন।</li>
-                <li>Fiverr বা Upwork-এ একাউন্ট খুলে কাজ পাঠানো শুরু করুন।</li>
-            </ol>
+      const interval = setInterval(async () => {
+        timeLeft--;
+        countdownDisplay.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          timerModal.classList.add('hidden');
+          await addReward(reward);
+        }
+      }, 1000);
+    }
 
-            <!-- Adsterra/Monetag - Native Banner or In-Feed Ad Space -->
-			
-			<script async="async" data-cfasync="false" src="https://beastlyfluke.com/4378e71b83611ea90c9e71b656281cd8/invoke.js"></script>
-<div id="container-4378e71b83611ea90c9e71b656281cd8"></div>
-			
-            <div class="ad-space">
-                <!-- PASTE YOUR AD CODE HERE (Best for engagement inside content) -->
-				
-				<script>
-  atOptions = {
-    'key' : '11fe7a09fdcae51f623bce817f755917',
-    'format' : 'iframe',
-    'height' : 60,
-    'width' : 468,
-    'params' : {}
-  };
-</script>
-<script src="https://beastlyfluke.com/11fe7a09fdcae51f623bce817f755917/invoke.js"></script>
+    // Task validation with device check
+    async function validateTask() {
+      // Check if user is using registered device
+      if (userData.registeredDevice && userData.registeredDevice.deviceId !== deviceId) {
+        showAlert("Please use your registered device to complete tasks.");
+        return false;
+      }
+      
+      // Check daily limit
+      const today = new Date().toISOString().split('T')[0];
+      const currentCount = userData.lastAdWatchDate === today ? userData.dailyAdCount : 0;
+      if (currentCount >= (appConfig.dailyAdLimit || 15)) {
+        showAlert("আজকের কাজের লিমিট শেষ!");
+        return false;
+      }
+      
+      return true;
+    }
 
-<div data-banner-id="499056"></div>
-				
-            </div>
+    window.visitWebsite = async function(url, seconds) {
+      if (!await validateTask()) return;
 
-            <h2>২. ইউটিউব চ্যানেল: ভিডিও বানিয়ে টাকা আয়</h2>
-            <p>আপনি যদি ক্যামেরার সামনে কথা বলতে বা ভিডিও এডিট করতে পছন্দ করেন, তবে ইউটিউব আপনার জন্য সেরা প্ল্যাটফর্ম। এটি <strong>ঘরে বসে টাকা আয় করার সহজ উপায়</strong>-এর মধ্যে অন্যতম।</p>
+      // নতুন ট্যাবে ওয়েবসাইট খুলবে
+      window.open(url, '_blank');
+      
+      // টাইমার স্টার্ট করবে
+      timerModal.classList.remove('hidden');
+      let timeLeft = seconds;
+      countdownDisplay.textContent = timeLeft;
 
-            <h3>ইউটিউব থেকে আয়ের উৎস:</h3>
-            <ul>
-                <li><strong>Google AdSense:</strong> ভিডিওতে বিজ্ঞাপন দেখিয়ে আয়।</li>
-                <li><strong>স্পন্সরশিপ:</strong> বিভিন্ন ব্র্যান্ড থেকে প্রমোশনের জন্য টাকা নেওয়া।</li>
-                <li><strong>অ্যাফিলিয়েট লিংক:</strong> ভিডিওর বিবরণে পণ্যের লিংক শেয়ার করা।</li>
-            </ul>
+      const interval = setInterval(async () => {
+        timeLeft--;
+        countdownDisplay.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          timerModal.classList.add('hidden');
+          await addReward(50); // 50 কয়েন রিওয়ার্ড
+        }
+      }, 1000);
+    }
 
-            <h3>স্টেপ-বাই-স্টেপ গাইড:</h3>
-            <ol>
-                <li>একটি জিমেইল আইডি দিয়ে ইউটিউব চ্যানেল খুলুন।></li>
-                <li>আপনার আগ্রহের টপিক (যেমন: টেক রিভিউ, রান্না, শিক্ষা) বেছে নিন।></li>
-                <li>নিয়মিত ভালো মানের ভিডিও আপলোড করুন।></li>
-                <li>১,০০০ সাবস্ক্রাইবার এবং ৪,০০০ ঘণ্টার ওয়াচ টাইম পূরণ করে AdSense এ আবেদন করুন।></li>
-            </ol>
+    async function addReward(reward) {
+      // Update active session timestamp
+      if (currentUser) {
+        try {
+          await updateDoc(doc(db, "active_sessions", currentUser.uid), {
+            lastActive: serverTimestamp()
+          });
+        } catch (e) {
+          console.log("Session update error");
+        }
+      }
+      
+      const today = new Date().toISOString().split('T')[0];
+      const userRef = doc(db, "users", currentUser.uid);
+      
+      let newCount = 1;
+      if(userData.lastAdWatchDate === today) {
+        newCount = (userData.dailyAdCount || 0) + 1;
+      }
 
-            <h2>৩. ব্লগিং এবং কন্টেন্ট রাইটিং: লেখার শখ থেকে আয়</h2>
-            <p>লেখালেখির প্রতি আপনার ঝোঁক থাকলে ব্লগিং হতে পারে আপনার ক্যারিয়ার। ব্লগিং হলো এমন একটি মাধ্যম, যেখানে একবার লেখা আপনাকে বারবার টাকা দিতে থাকে (প্যাসিভ ইনকাম)।</p>
-            
-            <h3>ব্লগিং করে কিভাবে টাকা আসে?</h3>
-            <ul>
-                <li>ব্লগে বিজ্ঞাপন (AdSense, Adsterra, Monetag ইত্যাদি) দিয়ে।</li>
-                <li>স্পন্সরড পোস্ট লিখে।</li>
-                <li>নিজের কোনো ডিজিটাল প্রোডাক্ট বা কোর্স বিক্রি করে।</li>
-            </ul>
-            <p>যারা লেখালেখি ভালোবাসেন কিন্তু ওয়েবসাইট ম্যানেজ করতে চান না, তারা ফ্রিল্যান্সার হিসেবে <strong>কন্টেন্ট রাইটার</strong> হিসেবেও কাজ করতে পারেন।</p>
+      const newBalance = (userData.balance || 0) + reward;
+      await updateDoc(userRef, {
+        balance: newBalance,
+        dailyAdCount: newCount,
+        lastAdWatchDate: today
+      });
 
-            <!-- Adsterra/Monetag - Social Bar or PopUnder Script Space -->
-			
-			<ins style="width: 0px;height:0px" data-width="0" data-height="0" class="d5ea7e07311" data-domain="//data527.click" data-affquery="/ce61706e360a37780cc7/5ea7e07311/?placementName=default"><script src="//data527.click/js/responsive.js" async></script></ins>
-			
-            <div class="ad-space">
-                <!-- PASTE YOUR AD CODE HERE (High CTR formats) -->
-				
-				<script>
-  atOptions = {
-    'key' : '11fe7a09fdcae51f623bce817f755917',
-    'format' : 'iframe',
-    'height' : 60,
-    'width' : 468,
-    'params' : {}
-  };
-</script>
-<script src="https://beastlyfluke.com/11fe7a09fdcae51f623bce817f755917/invoke.js"></script>
-				
-            </div>
+      userData.balance = newBalance;
+      userData.dailyAdCount = newCount;
+      userData.lastAdWatchDate = today;
+      
+      updateUI();
+      showAlert(`অভিনন্দন! আপনি ${reward} কয়েন পেয়েছেন।`);
+    }
 
-            <h2>৪. অ্যাফিলিয়েট মার্কেটিং: পণ্য বিক্রি করে কমিশন লুটুন</h2>
-            <p>অ্যাফিলিয়েট মার্কেটিং হলো <strong>ঘরে বসে টাকা আয় করার</strong> স্মার্ট উপায়। এখানে আপনাকে নিজের কোনো পণ্য তৈরি করতে হয় না। আপনি অন্যের পণ্য প্রচার করবেন এবং বিক্রয়ের উপর ভিত্তি করে কমিশন পাবেন।</p>
+    window.claimReward = async (type) => {
+      if (!await validateTask()) return;
 
-            <h3>জনপ্রিয় অ্যাফিলিয়েট নেটওয়ার্ক:</h3>
-            <ul>
-                <li><strong>Amazon Associates:</strong> বিশ্বের বৃহত্তম মার্কেটপ্লেস।</li>
-                <li><strong>Daraz.bd:</strong> বাংলাদেশের জনপ্রিয় ই-কমার্স সাইট।</li>
-                <li><strong>ShareASale:</strong> বিভিন্ন ব্র্যান্ডের পণ্যের জন্য।</li>
-            </ul>
-            <p><strong>উদাহরণ:</strong> আপনি যদি একটি মোবাইল ফোনের রিভিউ লিখেন এবং সেখানে আপনার অ্যাফিলিয়েট লিংক দেন, তারপর কেউ সেই লিংকে ক্লিক করে ফোন কিনলে আপনি কমিশন পাবেন।</p>
+      if (type === 'dailyClick') return startTimerTask(30, 50);
 
-            <h2>৫. সোশ্যাল মিডিয়া ম্যানেজমেন্ট ও ডিজিটাল মার্কেটিং</h2>
-            <p>বর্তমানে প্রতিটি ব্যবসায়ী তাদের ব্যবসার প্রসারের জন্য সোশ্যাল মিডিয়া ব্যবহার করে। কিন্তু তাদের সময় থাকে না পেজগুলো ম্যানেজ করার। এখানেই আপনার সুযোগ।</p>
+      // Ad Task
+      if (typeof window.show_8690632 === 'function') {
+        showLoader(true);
+        try {
+          await window.show_8690632();
+          await addReward(type === 'miniApp' ? 100 : 50);
+        } catch (e) {
+          showAlert("অ্যাড লোড করতে সমস্যা হয়েছে।");
+        } finally {
+          showLoader(false);
+        }
+      }
+    };
 
-            <h3>আপনার কাজ হতে পারে:</h3>
-            <ul>
-                <li>ফেসবুক পেজ বা গ্রুপ পরিচালনা করা।</li>
-                <li>আকর্ষণীয় পোস্ট ডিজাইন এবং ক্যাপশন লেখা।</li>
-                <li>গ্রাহকদের সাথে কথা বলা এবং তাদের সমস্যা সমাধান করা।</li>
-            </ul>
-            <p>এই কাজটি শিখতে খুব বেশি সময় লাগে না এবং এটি নতুনদের জন্য অনেক সহজ।</p>
+    // Firebase Auth Handlers with device check
+    async function handleSignup() {
+      const name = document.getElementById('signup-name').value;
+      const email = document.getElementById('signup-email').value;
+      const pass = document.getElementById('signup-password').value;
+      if (!name || !email || !pass) return showAlert("সবগুলো ঘর পূরণ করুন।");
+      
+      // Check if email already exists
+      showLoader(true);
+      try {
+        const res = await createUserWithEmailAndPassword(auth, email, pass);
+        await updateProfile(res.user, { displayName: name });
+        
+        // Create user with device info
+        const userRef = doc(db, "users", res.user.uid);
+        const referralCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+        await setDoc(userRef, {
+          uid: res.user.uid,
+          name: name,
+          email: email,
+          balance: 50,
+          referralCode: referralCode,
+          dailyAdCount: 0,
+          lastAdWatchDate: new Date().toISOString().split('T')[0],
+          registeredDevice: {
+            deviceId: deviceId,
+            ip: userIP,
+            registeredAt: serverTimestamp()
+          }
+        });
+        
+      } catch (e) { 
+        if (e.code === 'auth/email-already-in-use') {
+          showAlert("এই ইমেইল ইতিমধ্যে ব্যবহার করা হয়েছে।");
+        } else {
+          showAlert("অ্যাকাউন্ট তৈরি করা যাচ্ছে না।");
+        }
+      }
+      showLoader(false);
+    }
 
-            <!-- Adsterra/Monetag/ClickAdilla - Display Ad Space (Bottom) -->
-			
-			<div data-banner-id="499056"></div>
-			
-            <div class="ad-space">
-                <!-- PASTE YOUR AD CODE HERE (e.g., 336x280 Large Rectangle) -->
-				
-				<script>
-  atOptions = {
-    'key' : '98e61db05f229faec28461c97a5ed68b',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script src="https://beastlyfluke.com/98e61db05f229faec28461c97a5ed68b/invoke.js"></script>
-				
-            </div>
+    async function handleLogin() {
+      const email = document.getElementById('login-email').value;
+      const pass = document.getElementById('login-password').value;
+      showLoader(true);
+      try { 
+        await signInWithEmailAndPassword(auth, email, pass);
+      }
+      catch (e) { 
+        if (e.code === 'auth/user-not-found') {
+          showAlert("অ্যাকাউন্ট খুঁজে পাওয়া যায়নি।");
+        } else if (e.code === 'auth/wrong-password') {
+          showAlert("পাসওয়ার্ড ভুল হয়েছে।");
+        } else {
+          showAlert("লগইন ব্যর্থ হয়েছে।");
+        }
+      }
+      showLoader(false);
+    }
 
-            <h2>সফল হওয়ার জন্য কিছু টিপস</h2>
-            <p>ঘরে বসে টাকা আয় করা সহজ, কিন্তু ধৈর্য ধরে কাজ করতে হবে। নিচের টিপসগুলো মনে রাখবেন:</p>
-            <ul>
-                <li><strong>ধৈর্য ধরুন:</strong> এটি এক দিনের খেলা নয়, সময় লাগবে।</li>
-                <li><strong>শেখা চালিয়ে যান:</strong> টেকনোলজি প্রতিনিয়ত বদলাচ্ছে, তাই নতুন দক্ষতা অর্জন করুন।</li>
-                <li><strong>ইতিবাচক থাকুন:</strong> শুরুতে ব্যর্থতা আসতে পারে, কিন্তু হাল ছাড়বেন না।</li>
-                <li><strong>কনসিস্টেন্সি:</strong> নিয়মিত কাজ করাই সফলতার মূল চাবিকাঠি।</li>
-            </ul>
+    async function handleWithdrawal() {
+      // Check device validation for withdrawal
+      if (userData.registeredDevice && userData.registeredDevice.deviceId !== deviceId) {
+        return showAlert("Withdrawal is only allowed from your registered device.");
+      }
+      
+      const amount = parseInt(document.getElementById('withdraw-amount').value);
+      const method = document.getElementById('withdraw-method').value;
+      const number = document.getElementById('payment-number').value;
 
-            <h2>উপসংহার</h2>
-            <p><strong>ঘরে বসে টাকা আয় করার সহজ উপায়</strong> গুলো আপনার সামনে তুলে ধরা হলো। এখন আপনার কাজ হলো সিদ্ধান্ত নেওয়া এবং শুরু করা। অনেকে ভাবেন, "আমি পারব না" বা "এটা আমার পক্ষে কঠিন"—এই ধারণা বাদ দিন। আজই যেকোনো একটি মাধ্যম বেছে নিন এবং ছোট করে শুরু করুন।</p>
-            <p>মনে রাখবেন, যাত্রা শুরু না করলে গন্তব্যে পৌঁছানো সম্ভব নয়। আপনার স্বপ্নকে বাস্তবে রূপ দিতে এখনই কাজে নেমে পড়ুন!</p>
-        </article>
+      if (amount < appConfig.minWithdrawal) return showAlert(`সর্বনিম্ন ${appConfig.minWithdrawal} কয়েন লাগবে।`);
+      if (amount > userData.balance) return showAlert("আপনার ব্যালেন্স কম।");
+      if (!number) return showAlert("নম্বর লিখুন।");
 
-        <section class="faq-section">
-            <h2>সচরাচর জিজ্ঞাসিত প্রশ্নাবলী (FAQ)</h2>
-            
-            <div class="faq-question">১. ঘরে বসে টাকা আয় করার জন্য কোন যোগ্যতা লাগে?</div>
-            <p><strong>উত্তর:</strong> নির্দিষ্ট কোনো ডিগ্রির প্রয়োজন নেই। তবে আপনি যে কাজটি করতে চান, সেই বিষয়ে দক্ষতা এবং ইন্টারনেট ব্যবহারের জ্ঞান থাকতে হবে।</p>
-            
-            <div class="faq-question">২. ফ্রিল্যান্সিং শিখতে কত টাকা লাগে?</div>
-            <p><strong>উত্তর:</strong> ইন্টারনেটে ফ্রি অনেক রিসোর্স (YouTube, Blog) রয়েছে। তবে দ্রুত শেখার জন্য ভালো কোনো কোর্স করতে পারেন, যার জন্য কিছু টাকা বিনিয়োগ করতে হতে পারে।</p>
-            
-            <div class="faq-question">৩. অনলাইনে টাকা আয় করা কি নিরাপদ?</div>
-            <p><strong>উত্তর:</strong> হ্যাঁ, তবে আপনাকে সচেতন থাকতে হবে। কাজ শুরুর আগে ক্লায়েন্ট বা প্ল্যাটফর্ম সম্পর্কে ভালোভাবে জেনে নিতে হবে এবং কোনো প্রতারণামূলক সাইট এড়িয়ে চলতে হবে।</p>
-            
-            <div class="faq-question">৪. দিনে কত ঘণ্টা কাজ করতে হবে?</div>
-            <p><strong>উত্তর:</strong> এটি সম্পূর্ণ আপনার ওপর নির্ভরশীল। পার্ট-টাইম বা ফুল-টাইম—যেভাবে আপনি আয় করতে চান সেই অনুযায়ী সময় দিতে পারেন।</p>
-            
-            <div class="faq-question">৫. নতুনরা কি ইউটিউব থেকে টাকা আয় করতে পারবে?</div>
-            <p><strong>উত্তর:</strong> অবশ্যই! নতুনরা যদি নিয়মিত এবং আকর্ষণীয় ভিডিও তৈরি করে, তবে ইউটিউব থেকে ভালো পরিমাণ আয় করতে পারবে।</p>
-        </section>
-    </div>
+      showLoader(true);
+      try {
+        await addDoc(collection(db, "withdrawals"), {
+          userId: currentUser.uid,
+          amount, method, number,
+          status: "pending",
+          createdAt: serverTimestamp(),
+          deviceId: deviceId,
+          ip: userIP
+        });
+        const newBalance = userData.balance - amount;
+        await updateDoc(doc(db, "users", currentUser.uid), { balance: newBalance });
+        userData.balance = newBalance;
+        updateUI();
+        showAlert("অনুরোধ পাঠানো হয়েছে!");
+        loadWithdrawalHistory();
+      } catch (e) { showAlert("Error!"); }
+      showLoader(false);
+    }
 
+    async function loadWithdrawalHistory() {
+      const list = document.getElementById('withdrawal-history-list');
+      list.innerHTML = "";
+      const q = query(collection(db, "withdrawals"), where("userId", "==", currentUser.uid), orderBy("createdAt", "desc"), limit(5));
+      const snap = await getDocs(q);
+      snap.forEach(d => {
+        const data = d.data();
+        list.innerHTML += `
+          <div class="card-bg p-3 rounded-lg flex justify-between text-xs">
+            <span>${data.amount} Coins (${data.method})</span>
+            <span class="font-bold ${data.status === 'pending' ? 'text-yellow-500' : 'text-green-500'}">${data.status}</span>
+          </div>`;
+      });
+    }
+
+    function setupEventListeners() {
+      document.getElementById('signup-btn').onclick = handleSignup;
+      document.getElementById('login-btn').onclick = handleLogin;
+      document.getElementById('logout-btn').onclick = async () => {
+        await cleanupSession();
+        await signOut(auth);
+      };
+      document.getElementById('withdraw-btn').onclick = handleWithdrawal;
+      document.getElementById('copy-code-btn').onclick = () => {
+        navigator.clipboard.writeText(userData.referralCode);
+        showAlert("কোড কপি হয়েছে!");
+      };
+      document.querySelectorAll('.nav-link').forEach(l => {
+        l.onclick = (e) => { e.preventDefault(); navigateTo(l.dataset.page); };
+      });
+      document.getElementById('show-signup').onclick = () => {
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('signup-view').classList.remove('hidden');
+      };
+      document.getElementById('show-login').onclick = () => {
+        document.getElementById('signup-view').classList.add('hidden');
+        document.getElementById('login-view').classList.remove('hidden');
+      };
+    }
+
+    function showMainPage(id) {
+      document.querySelectorAll('.main-page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function showLoader(s) { loader.classList.toggle('hidden', !s); }
+
+    function showAlert(m) {
+      document.getElementById('alert-message').textContent = m;
+      document.getElementById('custom-alert').classList.remove('hidden');
+      document.getElementById('alert-ok-btn').onclick = () => document.getElementById('custom-alert').classList.add('hidden');
+    }
+  </script>
 </body>
 </html>
